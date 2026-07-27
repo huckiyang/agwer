@@ -1,6 +1,6 @@
 [project]
 name = "agwer"
-version = "0.4.10"
+version = "0.4.11"
 description = "Agent-oriented word error rate, named entity F1 score, hallucination, and multi-speaker cpWER/tcpWER error metrics package."
 readme = "README.md"
 authors = [
@@ -27,7 +27,7 @@ classifiers = [
 
 [project.optional-dependencies]
 test = ["pytest>=8.0"]
-parquet = ["pyarrow>=14"]
+parquet = ["pyarrow>=14.0.1"]
 
 [project.urls]
 Repository = "https://github.com/huckiyang/agwer"

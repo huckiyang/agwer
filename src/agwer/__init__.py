@@ -40,7 +40,7 @@ from agwer.multispeaker import cp_statistics, cpwer, tcp_statistics, tcpwer
 from agwer.normalizers import BasicTextNormalizer, EnglishTextNormalizer
 from agwer.text import default_normalize
 
-__version__ = "0.4.10"
+__version__ = "0.4.11"
 
 __all__ = [
     "wer",

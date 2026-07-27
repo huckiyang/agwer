@@ -4,6 +4,9 @@ on:
     branches: [main]
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   test:
     strategy:
@@ -14,8 +17,9 @@ jobs:
     runs-on: ${{ matrix.os }}
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
+        with: { persist-credentials: false }
+      - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78  # v7
       - name: create venv
         run: uv venv --python ${{ matrix.python-version }}
       - name: install package + test deps
@@ -27,8 +31,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
+        with: { persist-credentials: false }
+      - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78  # v7
       - name: build sdist + wheel
         run: uv build
       - name: smoke-test installed wheel
@@ -37,7 +42,7 @@ jobs:
           VIRTUAL_ENV=smokevenv uv pip install dist/*.whl pytest pyarrow
           smokevenv/bin/python -c "import agwer; o=agwer.evaluate(['a b'],['a b'],nbest=[['a x','a b']]); assert o.rir==1.0 and o.wer_compositional==0.0; print('wheel smoke OK', agwer.__version__)"
           smokevenv/bin/python -m pytest --pyargs agwer -q
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f  # v6
         with:
           name: dist
           path: dist/
